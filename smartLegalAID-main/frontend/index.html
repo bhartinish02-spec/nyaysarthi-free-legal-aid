@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NyaySarthi – Legal Helper for India</title>
+
+  <!-- Google Fonts: Cormorant Garamond (elegant display) + Nunito (friendly body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons via CDN -->
+  <script src="script.js"></script>
+
+  <!-- Our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <!-- Logo area -->
+      <div class="nav-logo" onclick="showPage('home')">
+        <span class="logo-icon">⚖️</span>
+        <span class="logo-text">NyaySarthi</span>
+      </div>
+
+      <!-- Nav links -->
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home')" data-page="home">Home</a></li>
+        <li><a href="#" onclick="showPage('upload')" data-page="upload">Upload</a></li>
+        <li><a href="#" onclick="showPage('cases')" data-page="cases">My Cases</a></li>
+        <li><a href="#" onclick="showPage('help')" data-page="help">Legal Help</a></li>
+      </ul>
+
+      <!-- Mobile hamburger menu -->
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown menu -->
+    <ul class="mobile-menu" id="mobileMenu">
+      <li><a href="#" onclick="showPage('home'); toggleMenu()">Home</a></li>
+      <li><a href="#" onclick="showPage('upload'); toggleMenu()">Upload</a></li>
+      <li><a href="#" onclick="showPage('cases'); toggleMenu()">My Cases</a></li>
+      <li><a href="#" onclick="showPage('help'); toggleMenu()">Legal Help</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== MAIN CONTENT WRAPPER ===== -->
+  <main class="main-content">
+
+    <!-- ========== PAGE 1: HOME ========== -->
+    <section class="page active" id="page-home">
+      
+      <!-- Hero Section -->
+      <div class="hero">
+        <!-- Decorative background elements -->
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-pattern"></div>
+
+        <div class="hero-content">
+          <!-- Badge -->
+          <div class="hero-badge">
+            <i data-lucide="shield-check"></i>
+            <span>Free Legal Assistance for Every Citizen</span>
+          </div>
+
+          <!-- Main heading -->
+          <h1 class="hero-title">
+            न्याय सबके लिए<br/>
+            <span class="title-english">Justice for Everyone</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="hero-subtitle">
+            Simplifying Legal Documents for Everyone.<br/>
+            Upload your court notice, understand it in simple Hindi, and know your next steps.
+          </p>
+
+          <!-- 3 main action buttons -->
+          <div class="hero-buttons">
+            
+            <!-- Button 1: Upload Document -->
+            <button class="hero-btn btn-primary" onclick="showPage('upload')">
+              <i data-lucide="upload-cloud"></i>
+              <div class="btn-text">
+                <span class="btn-title">Upload Document</span>
+                <span class="btn-sub">PDF, Image or Paste Text</span>
+              </div>
+            </button>
+
+            <!-- Button 2: My Cases -->
+            <button class="hero-btn btn-secondary" onclick="showPage('cases')">
+              <i data-lucide="folder-open"></i>
+              <div class="btn-text">
+                <span class="btn-title">My Cases</span>
+                <span class="btn-sub">View saved documents</span>
+              </div>
+            </button>
+
+            <!-- Button 3: Legal Help -->
+            <button class="hero-btn btn-secondary" onclick="showPage('help')">
+              <i data-lucide="life-buoy"></i>
+              <div class="btn-text">
+                <span class="btn-title">Legal Help</span>
+                <span class="btn-sub">Courts, Acts & Free Aid</span>
+              </div>
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Section -->
+      <div class="section how-it-works">
+        <div class="section-header">
+          <span class="section-tag">Simple Process</span>
+          <h2>How NyaySarthi Works</h2>
+          <p>Three easy steps to understand any legal document</p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon"><i data-lucide="file-up"></i></div>
+            <h3>Upload</h3>
+            <p>Upload your court notice, legal document, or paste the text manually</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon"><i data-lucide="cpu"></i></div>
+            <h3>Analyze</h3>
+            <p>Our system reads and breaks down the document into simple parts</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon"><i data-lucide="check-circle"></i></div>
+            <h3>Understand</h3>
+            <p>Get a plain Hindi explanation with important dates and next steps</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-number">25Cr+</span>
+          <span class="stat-label">Pending Cases in India</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">78%</span>
+          <span class="stat-label">Citizens Need Legal Help</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">Free</span>
+          <span class="stat-label">Always & Forever</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========== PAGE 2: UPLOAD ========== -->
+    <section class="page" id="page-upload">
+      
+      <div class="page-header">
+        <span class="section-tag">Step 1 of 1</span>
+        <h2>Upload Your Document</h2>
+        <p>Upload a PDF/image or paste text from your legal document</p>
+      </div>
+
+      <div class="upload-container">
+
+        <!-- Upload Card -->
+        <div class="upload-card">
+
+          <!-- File Upload Area -->
+          <div class="file-drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" hidden onchange="handleFileSelect(event)" />
+            <div class="drop-icon"><i data-lucide="upload-cloud"></i></div>
+            <p class="drop-title">Drag & Drop your file here</p>
+            <p class="drop-sub">Supports PDF, JPG, PNG</p>
+            <button class="browse-btn" type="button">Browse Files</button>
+          </div>
+
+          <!-- OR divider -->
+          <div class="or-divider">
+            <span>OR</span>
+          </div>
+
+          <!-- Text Paste Area -->
+          <div class="text-input-area">
+            <label for="textInput">
+              <i data-lucide="clipboard-paste"></i>
+              Paste document text manually
+            </label>
+            <textarea 
+              id="textInput" 
+              placeholder="Paste the text from your court notice or legal document here...
+              
+Example: IN THE COURT OF METROPOLITAN MAGISTRATE... Case No. 123/2024..."
+              rows="8"
+            ></textarea>
+          </div>
+
+          <!-- File name display (shows after file selected) -->
+          <div class="file-selected" id="fileSelected" style="display:none">
+            <i data-lucide="file-check"></i>
+            <span id="fileName">No file selected</span>
+            <button onclick="clearFile()" class="clear-btn"><i data-lucide="x"></i></button>
+          </div>
+
+          <!-- Submit Button -->
+          <button class="submit-btn" onclick="processDocument()">
+            <i data-lucide="sparkles"></i>
+            Analyze Document
+          </button>
+
+        </div>
+
+        <!-- Loading Animation (hidden by default) -->
+        <div class="loading-overlay" id="loadingOverlay" style="display:none">
+          <div class="loading-card">
+            <div class="loading-spinner">
+              <div class="spinner-ring"></div>
+              <span class="spinner-icon">⚖️</span>
+            </div>
+            <h3>Analyzing your document...</h3>
+            <div class="loading-steps">
+              <p class="load-step active" id="ls1"><i data-lucide="scan"></i> Reading document...</p>
+              <p class="load-step" id="ls2"><i data-lucide="brain"></i> Identifying case details...</p>
+              <p class="load-step" id="ls3"><i data-lucide="languages"></i> Translating to simple Hindi...</p>
+              <p class="load-step" id="ls4"><i data-lucide="list-checks"></i> Preparing next steps...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Card (hidden by default) -->
+        <div class="result-card" id="resultCard" style="display:none">
+          
+          <div class="result-header">
+            <div class="result-badge">
+              <i data-lucide="check-circle-2"></i>
+              Analysis Complete
+            </div>
+            <h2 id="res-docType">Document Type</h2>
+          </div>
+
+          <div class="result-grid">
+
+            <!-- Case Number -->
+            <div class="result-item">
+              <span class="result-label"><i data-lucide="hash"></i> Case Number</span>
+              <span class="result-value" id="res-caseNum">—</span>
+            </div>
+
+            <!-- Court Name -->
+            <div class="result-item">
+              <span class="result-label"><i data-lucide="landmark"></i> Court</span>
+              <span class="result-value" id="res-court">—</span>
+            </div>
+
+            <!-- Important Dates -->
+            <div class="result-item full-width">
+              <span class="result-label"><i data-lucide="calendar"></i> Important Dates</span>
+              <span class="result-value" id="res-dates">—</span>
+            </div>
+
+            <!-- Hindi Explanation -->
+            <div class="result-item full-width highlight-box">
+              <span class="result-label"><i data-lucide="message-circle"></i> सरल भाषा में समझें (Hindi Explanation)</span>
+              <p class="result-hindi" id="res-hindi">—</p>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="result-item full-width">
+              <span class="result-label"><i data-lucide="footprints"></i> Next Steps</span>
+              <ul class="result-steps" id="res-steps"></ul>
+            </div>
+
+          </div>
+
+          <!-- Action buttons -->
+          <div class="result-actions">
+            <button class="action-btn save-btn" onclick="saveCase()">
+              <i data-lucide="save"></i> Save Case
+            </button>
+            <button class="action-btn new-btn" onclick="newUpload()">
+              <i data-lucide="plus-circle"></i> New Document
+            </button>
+            <button class="action-btn cases-btn" onclick="showPage('cases')">
+              <i data-lucide="folder-open"></i> View All Cases
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== PAGE 3: MY CASES ========== -->
+    <section class="page" id="page-cases">
+      
+      <div class="page-header">
+        <span class="section-tag">Your History</span>
+        <h2>My Cases</h2>
+        <p>All your saved legal documents in one place</p>
+      </div>
+
+      <div class="cases-container">
+
+        <!-- Empty state (shown when no cases saved) -->
+        <div class="empty-state" id="emptyCases">
+          <div class="empty-icon"><i data-lucide="folder-open"></i></div>
+          <h3>No cases yet</h3>
+          <p>Upload a document to get started. Your analyzed cases will appear here.</p>
+          <button class="submit-btn" onclick="showPage('upload')">
+            <i data-lucide="upload-cloud"></i> Upload First Document
+          </button>
+        </div>
+
+        <!-- Cases grid (shown when cases exist) -->
+        <div class="cases-grid" id="casesGrid"></div>
+
+        <!-- Clear all button -->
+        <div class="clear-all-area" id="clearAllArea" style="display:none">
+          <button class="clear-all-btn" onclick="clearAllCases()">
+            <i data-lucide="trash-2"></i> Clear All Cases
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== PAGE 4: LEGAL HELP ========== -->
+    <section class="page" id="page-help">
+      
+      <div class="page-header">
+        <span class="section-tag">Resources</span>
+        <h2>Legal Help</h2>
+        <p>Official Indian government legal resources — all free for citizens</p>
+      </div>
+
+      <div class="help-container">
+
+        <!-- Official Portals -->
+        <div class="help-section">
+          <h3 class="help-section-title"><i data-lucide="globe"></i> Official Portals</h3>
+          <div class="help-grid">
+
+            <div class="help-card" onclick="openLink('https://ecourts.gov.in')">
+              <div class="help-card-icon" style="background: #FF6B35;">🏛️</div>
+              <div class="help-card-info">
+                <h4>eCourts India</h4>
+                <p>Check your case status, hearing dates, and court orders online</p>
+              </div>
+              <i data-lucide="external-link" class="help-arrow"></i>
+            </div>
+
+            <div class="help-card" onclick="openLink('https://www.indiacode.nic.in')">
+              <div class="help-card-icon" style="background: #2563EB;">📚</div>
+              <div class="help-card-info">
+                <h4>India Code</h4>
+                <p>Complete database of all Indian Acts, Rules and Regulations</p>
+              </div>
+              <i data-lucide="external-link" class="help-arrow"></i>
+            </div>
+
+            <div class="help-card" onclick="openLink('https://nalsa.gov.in')">
+              <div class="help-card-icon" style="background: #059669;">⚖️</div>
+              <div class="help-card-info">
+                <h4>NALSA</h4>
+                <p>National Legal Services Authority — Free legal aid for eligible citizens</p>
+              </div>
+              <i data-lucide="external-link" class="help-arrow"></i>
+            </div>
+
+            <div class="help-card" onclick="openLink('https://doj.gov.in')">
+              <div class="help-card-icon" style="background: #7C3AED;">🏛️</div>
+              <div class="help-card-info">
+                <h4>Department of Justice</h4>
+                <p>Ministry of Law and Justice — official government portal</p>
+              </div>
+              <i data-lucide="external-link" class="help-arrow"></i>
+            </div>
+
+            <div class="help-card" onclick="openLink('https://main.sci.gov.in')">
+              <div class="help-card-icon" style="background: #DC2626;">⚖️</div>
+              <div class="help-card-info">
+                <h4>Supreme Court of India</h4>
+                <p>Judgments, cause lists and orders from the Supreme Court</p>
+              </div>
+              <i data-lucide="external-link" class="help-arrow"></i>
+            </div>
+
+            <div class="help-card" onclick="openLink('https://teletalk.doj.gov.in')">
+              <div class="help-card-icon" style="background: #EA580C;">📞</div>
+              <div class="help-card-info">
+                <h4>Tele-Law</h4>
+                <p>Get free legal advice via video call at your nearest CSC center</p>
+              </div>
+              <i data-lucide="external-link" class="help-arrow"></i>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Emergency Helplines -->
+        <div class="help-section">
+          <h3 class="help-section-title"><i data-lucide="phone-call"></i> Emergency Helplines</h3>
+          <div class="helplines-grid">
+            <div class="helpline-card">
+              <span class="helpline-num">15100</span>
+              <span class="helpline-name">NALSA Legal Aid</span>
+            </div>
+            <div class="helpline-card">
+              <span class="helpline-num">1800-11-0001</span>
+              <span class="helpline-name">Women Helpline</span>
+            </div>
+            <div class="helpline-card">
+              <span class="helpline-num">112</span>
+              <span class="helpline-name">Police Emergency</span>
+            </div>
+            <div class="helpline-card">
+              <span class="helpline-num">14567</span>
+              <span class="helpline-name">Elder Helpline</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-card">
+          <i data-lucide="alert-triangle"></i>
+          <p><strong>Disclaimer:</strong> NyaySarthi provides general legal information for awareness only. For actual legal advice, please consult a registered lawyer or visit your nearest Legal Aid Center.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Our JavaScript -->
+  <script src="script.js"></script>
+
+  <!-- Initialize Lucide icons after page loads -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
